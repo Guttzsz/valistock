@@ -9,6 +9,8 @@
 <meta name="description" content="ValiStock: controle de validade e perdas para mercados, padarias e pequenos estabelecimentos alimentícios. Menos perdas. Mais lucro." />
 <title>ValiStock — Menos perdas. Mais lucro.</title>
 <link rel="icon" type="image/svg+xml" href="/static/landing/favicon.svg" />
+<meta name="theme-color" content="#115c2d" />
+<link rel="preload" href="/static/fonts/barlow-condensed-800-latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/landing.css" />
 </head>
 <body>
@@ -69,68 +71,78 @@
   <section class="hero">
     <div class="container hero-inner">
       <div class="hero-copy">
-        <span class="tagline">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
-          Menos perdas. Mais lucro.
-        </span>
         <h1>Pare de perder dinheiro com produto vencido.</h1>
         <p class="hero-sub">O ValiStock avisa antes de vencer, registra a perda automaticamente e mostra quanto dinheiro está em risco no seu estoque.</p>
         <div class="hero-actions">
           <a href="/templates/register.html" class="btn btn-primary">Começar grátis</a>
           <a href="#planos" class="btn btn-secondary">Ver planos</a>
         </div>
-        <p class="hero-note">Comece agora, sem compromisso.</p>
+        <p class="hero-note"><strong>Menos perdas. Mais lucro.</strong> Comece agora, sem compromisso.</p>
         <a href="/instalar.html" class="hero-app-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Baixe o app para celular e computador</a>
       </div>
 
-      <div class="hero-art">
-        <div class="product-card">
-          <div class="product-card-top">
-            <div class="product-thumb">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8M9 3v3.5L6 10v9a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-9l-3-3.5V3"/></svg>
-            </div>
-          </div>
-          <div class="product-card-heading">
-            <p class="product-card-name">Iogurte Natural 900g</p>
-            <span class="badge badge-warning"><span class="badge-dot"></span>Vence em 3 dias</span>
-          </div>
-          <p class="product-card-meta">Lote #4521 · Prateleira 3</p>
-          <div class="product-card-divider"></div>
-          <div class="product-card-row">
-            <span>Quantidade</span>
-            <span class="product-card-value">12 un</span>
-          </div>
-          <div class="product-card-row">
-            <span>Valor em risco</span>
-            <span class="product-card-risk">R$ 87,60</span>
-          </div>
-        </div>
-
-        <div class="hero-chip hero-chip-savings">
-          <span class="hero-chip-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M14.5 9.5c0-1-1-1.7-2.5-1.7s-2.5.8-2.5 1.8c0 2.4 5 1 5 3.4 0 1-1 1.8-2.5 1.8s-2.5-.7-2.5-1.7"/></svg>
-          </span>
-          <span>
-            <span class="hero-chip-label">Economia este mês</span><br />
-            <span class="hero-chip-value">R$ 1.240</span>
-          </span>
-        </div>
-
-        <div class="hero-chip hero-chip-count">
-          <span class="hero-chip-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17"/><path d="M8 3v4M16 3v4"/></svg>
-          </span>
-          <span>
-            <span class="hero-chip-label">Produtos monitorados</span><br />
-            <span class="hero-chip-value">312</span>
-          </span>
-        </div>
+      <div class="hero-plaque" aria-label="Exemplo ilustrativo do painel: valor em risco hoje">
+        <span class="hero-plaque-string" aria-hidden="true"></span>
+        <p class="hero-plaque-label">Valor em risco hoje</p>
+        <p class="hero-plaque-value">R$ 1.284<small>,50</small></p>
+        <p class="hero-plaque-meta">17 lotes perto de vencer · 3 vencidos</p>
+        <p class="hero-plaque-ex">Exemplo ilustrativo do painel</p>
       </div>
     </div>
   </section>
 
+  <!-- BANCADA: exemplo da escada de status -->
+  <section class="bancada" aria-labelledby="bancada-titulo">
+    <div class="container">
+      <h2 class="bancada-titulo" id="bancada-titulo">Cada lote no caixote certo, do mais tranquilo ao vencido.</h2>
+      <ol class="caixotes">
+        <li class="caixote caixote-normal">
+          <span class="caixote-status">Normal</span>
+          <span class="caixote-etiqueta">
+            <span class="caixote-produto">Leite integral 1L</span>
+            <span class="caixote-prazo">18 dias</span>
+            <span class="caixote-valor">24 un · Gôndola 2</span>
+          </span>
+        </li>
+        <li class="caixote caixote-atencao">
+          <span class="caixote-status">Atenção</span>
+          <span class="caixote-etiqueta">
+            <span class="caixote-produto">Requeijão cremoso 200g</span>
+            <span class="caixote-prazo">5 dias</span>
+            <span class="caixote-valor">R$ 79,90 em risco</span>
+          </span>
+        </li>
+        <li class="caixote caixote-urgente">
+          <span class="caixote-status">Urgente</span>
+          <span class="caixote-etiqueta">
+            <span class="caixote-produto">Pão de forma tradicional</span>
+            <span class="caixote-prazo">1 dia</span>
+            <span class="caixote-valor">R$ 63,20 em risco</span>
+          </span>
+        </li>
+        <li class="caixote caixote-hoje">
+          <span class="caixote-status">Vence hoje</span>
+          <span class="caixote-etiqueta">
+            <span class="caixote-produto">Iogurte natural 170g</span>
+            <span class="caixote-prazo">Hoje</span>
+            <span class="caixote-valor">R$ 47,88 em risco</span>
+          </span>
+        </li>
+        <li class="caixote caixote-vencido">
+          <span class="caixote-status">Vencido</span>
+          <span class="caixote-etiqueta">
+            <span class="caixote-produto">Presunto fatiado 200g</span>
+            <span class="caixote-prazo">Ontem</span>
+            <span class="caixote-valor">R$ 39,60 de perda</span>
+          </span>
+        </li>
+      </ol>
+      <p class="bancada-nota">Exemplo ilustrativo com dados fictícios.</p>
+    </div>
+  </section>
+
   <!-- PROBLEMA -->
-  <section class="section section-alt">
+  <section class="section section-alt problema">
     <div class="container">
       <div class="section-head">
         <h2>Todo mês, alguma coisa vence sem ninguém perceber.</h2>
