@@ -23,9 +23,15 @@ def create_access_token(usuario_id: UUID, empresa_id: UUID, perfil: str) -> str:
 
 def decode_access_token(token: str) -> dict:
     try:
-        return jwt.decode(token, settings.secret_key, algorithms=[ALGORITHM])
+        payload = jwt.decode(token, settings.secret_key, algorithms=[ALGORITHM])
     except JWTError as exc:
         raise ValueError("Token invalido ou expirado.") from exc
+
+    # O token de desafio do MFA (mfa_challenge) tambem e assinado com a mesma chave. Ele so pode
+    # ser trocado por uma sessao em /mfa/verify; nunca deve abrir uma rota protegida.
+    if payload.get("mfa_challenge") or "empresa_id" not in payload or "perfil" not in payload:
+        raise ValueError("Token invalido ou expirado.")
+    return payload
 
 
 def create_mfa_challenge_token(usuario_id: UUID) -> str:

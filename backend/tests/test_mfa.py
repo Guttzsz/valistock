@@ -109,3 +109,14 @@ def test_valor_adulterado_nao_descriptografa():
     adulterado = encrypt_secret("ABCDEFGHIJKLMNOP")[:-4] + "AAAA"
     with pytest.raises(ValueError):
         decrypt_secret(adulterado)
+
+
+def test_token_de_desafio_mfa_nao_abre_rotas_protegidas(client):
+    """Quem tem a senha recebe um challenge_token, mas ele so pode trocar por sessao via TOTP.
+    Usado como Bearer, nao pode dar acesso a nenhuma rota protegida."""
+    _ativar_mfa(client)
+    challenge = _login_com_desafio(client)
+
+    resp = client.get("/api/auth/me", headers=auth_headers(challenge))
+
+    assert resp.status_code == 401
