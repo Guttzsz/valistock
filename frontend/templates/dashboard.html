@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
 <title>Dashboard - ValiStock</title>
 <link rel="manifest" href="/manifest.json" id="vs-manifest-link">
-<meta name="theme-color" content="#16a34a">
+<meta name="theme-color" content="#115c2d">
 <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -71,20 +71,30 @@
       </div>
     </div>
 
-    <div class="vs-card mb-3">
-      <div class="d-flex justify-content-between align-items-center mb-2">
-        <h2 class="h6 mb-0">Produtos mais urgentes</h2>
-        <a href="validades.html" class="small">Ver todos →</a>
-      </div>
-      <div id="vs-urgentes-list"></div>
-    </div>
+    <ol class="vs-ladder" aria-label="Status de validade, do mais tranquilo ao vencido">
+      <li class="normal">Normal</li>
+      <li class="atencao">Atencao</li>
+      <li class="urgente">Urgente</li>
+      <li class="vence_hoje">Vence hoje</li>
+      <li class="vencido">Vencido</li>
+    </ol>
 
-    <div class="vs-card">
-      <div class="d-flex justify-content-between align-items-center mb-2">
-        <h2 class="h6 mb-0">Alertas nao lidos</h2>
-        <a href="alertas.html" class="small">Ver todos →</a>
+    <div class="vs-dash-cols">
+      <div class="vs-card mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h2 class="h6 mb-0">Produtos mais urgentes</h2>
+          <a href="validades.html" class="small">Ver todos →</a>
+        </div>
+        <div id="vs-urgentes-list"></div>
       </div>
-      <div id="vs-alertas-list"></div>
+
+      <div class="vs-card">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h2 class="h6 mb-0">Alertas nao lidos</h2>
+          <a href="alertas.html" class="small">Ver todos →</a>
+        </div>
+        <div id="vs-alertas-list"></div>
+      </div>
     </div>
   </div>
 </div>
